@@ -19,31 +19,34 @@ Agent-oriented reference for stack, paths, and conventions.
 
 ## Key paths
 
-| Path                                   | Purpose                                               |
-| -------------------------------------- | ----------------------------------------------------- |
-| `src/pages/`                           | Astro routes                                          |
-| `src/pages/knm/`, `src/pages/nl/knm/`  | KNM routes (via `KnmPage.astro`)                      |
-| `src/data/knm/questions/`              | Question bank (per-topic files + `index.ts`)          |
-| `src/data/knm/study-notes/`            | Study notes (per-topic files + `index.ts`, ~90 cards) |
-| `src/data/knm/knm-facts.ts`            | Year-sensitive amounts (eigen risico, huurprijsgrens) |
-| `src/data/knm/question-concept-map.ts` | Question → study-note heading links                   |
-| `src/data/knm/ui/`                     | KNM UI strings (`nl.ts`, `en.ts`)                     |
-| `src/data/knm/translations.ts`         | EN heading/label maps for study & who-does-what       |
-| `src/scripts/knm/`                     | KNM client app (state, exam engine, tabs, views)      |
-| `.cursor/skills/`                      | Repo-local agent skills for project workflows         |
-| `.cursor/rules/`                       | Repo-local Cursor rules (base, Astro, a11y, security) |
-| `src/scripts/locale-handoff.ts`        | Shared locale-switch session handoff                  |
-| `src/styles/knm/`                      | KNM scoped CSS (tokens, layout, tabs, exam)           |
-| `src/lib/knm-session.ts`               | Locale handoff + live session (`sessionStorage`)      |
-| `src/lib/knm-route.ts`                 | KNM hash URL build/parse for tab and view deep links  |
-| `src/lib/knm-content.ts`               | KNM locale/topic helpers                              |
-| `src/lib/i18n.ts`                      | Locale types and path helpers                         |
-| `src/components/KnmPage.astro`         | Shared EN/NL KNM page shell                           |
-| `src/components/LocaleSwitch.astro`    | EN/NL pill (header + mobile)                          |
-| `src/i18n/legal/`                      | Legal page copy (per-page modules)                    |
-| `src/config/site.ts`                   | Site name, nav, footer links                          |
-| `e2e/`                                 | Playwright E2E (KNM navigation, exam, a11y)           |
-| `playwright.config.ts`                 | E2E config (`baseURL` port 4173)                      |
+| Path                                   | Purpose                                                  |
+| -------------------------------------- | -------------------------------------------------------- |
+| `src/pages/`                           | Astro routes                                             |
+| `src/pages/knm/`, `src/pages/nl/knm/`  | KNM routes (via `KnmPage.astro`)                         |
+| `src/data/knm/questions/`              | Question bank (per-topic files + `index.ts`)             |
+| `src/data/knm/study-notes/`            | Study notes (per-topic files + `index.ts`, ~90 cards)    |
+| `src/data/knm/knm-facts.ts`            | Year-sensitive amounts (eigen risico, huurprijsgrens)    |
+| `src/data/knm/question-concept-map.ts` | Question → study-note heading links                      |
+| `src/data/knm/practice/`               | AI-drafted practice questions, each citing a study note  |
+| `src/scripts/practice/`                | Practice runner (one question at a time, no-JS fallback) |
+| `docs/question-review.md`              | Human review sheet for 50 sampled practice questions     |
+| `src/data/knm/ui/`                     | KNM UI strings (`nl.ts`, `en.ts`)                        |
+| `src/data/knm/translations.ts`         | EN heading/label maps for study & who-does-what          |
+| `src/scripts/knm/`                     | KNM client app (state, exam engine, tabs, views)         |
+| `.cursor/skills/`                      | Repo-local agent skills for project workflows            |
+| `.cursor/rules/`                       | Repo-local Cursor rules (base, Astro, a11y, security)    |
+| `src/scripts/locale-handoff.ts`        | Shared locale-switch session handoff                     |
+| `src/styles/knm/`                      | KNM scoped CSS (tokens, layout, tabs, exam)              |
+| `src/lib/knm-session.ts`               | Locale handoff + live session (`sessionStorage`)         |
+| `src/lib/knm-route.ts`                 | KNM hash URL build/parse for tab and view deep links     |
+| `src/lib/knm-content.ts`               | KNM locale/topic helpers                                 |
+| `src/lib/i18n.ts`                      | Locale types and path helpers                            |
+| `src/components/KnmPage.astro`         | Shared EN/NL KNM page shell                              |
+| `src/components/LocaleSwitch.astro`    | EN/NL pill (header + mobile)                             |
+| `src/i18n/legal/`                      | Legal page copy (per-page modules)                       |
+| `src/config/site.ts`                   | Site name, nav, footer links                             |
+| `e2e/`                                 | Playwright E2E (KNM navigation, exam, a11y)              |
+| `playwright.config.ts`                 | E2E config (`baseURL` port 4173)                         |
 
 ## Conventions
 

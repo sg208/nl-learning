@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Practice questions**: a new `/practice` page (and `/nl/practice`) with 80 short questions over the 8 topics, one at a time, with the explanation and a link to the study note each question comes from. The questions were drafted by AI from the site's own notes and a person is still checking them, which the page says. Works with the keyboard, a screen reader and without JavaScript. The mock exams are unchanged.
+
 ## [0.3.4] — 2026-11-08
 
 ### Fixed
