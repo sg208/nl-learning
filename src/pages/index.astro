@@ -25,7 +25,7 @@ const copy = {
     { value: '2', label: 'languages: English and Dutch', tone: 'strong' },
   ] satisfies HomeFact[],
   sectionTitle: 'What you can study here',
-  sectionIntro: 'Three ways in. Start with the notes, then test yourself.',
+  sectionIntro: 'Four ways in. Start with the notes, then test yourself.',
   openLabel: 'Open',
   cards: [
     {
@@ -42,6 +42,11 @@ const copy = {
       title: 'Who does what',
       body: 'A reference table for the most common question type: where should this person go?',
       href: `/knm${KNM_ROUTE_HASH.whowhat}`,
+    },
+    {
+      title: 'Practice questions',
+      body: 'Short questions drafted by AI from the notes on this site, one at a time, each linked to its note. A person is still checking them.',
+      href: '/practice',
     },
   ],
 };

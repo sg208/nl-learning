@@ -27,7 +27,7 @@ const copy = {
     { value: '9', label: 'versies van het oefenexamen', tone: 'tint' },
     { value: '2', label: 'talen: Engels en Nederlands', tone: 'strong' },
   ] satisfies HomeFact[],
-  sectionIntro: 'Drie manieren om te beginnen. Begin met de notities en test jezelf daarna.',
+  sectionIntro: 'Vier manieren om te beginnen. Begin met de notities en test jezelf daarna.',
   openLabel: 'Openen',
   cards: [
     {
@@ -44,6 +44,11 @@ const copy = {
       title: 'Wie doet wat',
       body: 'Referentietabel voor de vraag: waar moet deze persoon heen?',
       href: `/knm${KNM_ROUTE_HASH.whowhat}`,
+    },
+    {
+      title: 'Oefenvragen',
+      body: 'Korte vragen die AI heeft opgesteld uit de notities op deze site, één voor één, elk met een link naar de notitie. Een mens controleert ze nog.',
+      href: '/practice',
     },
   ],
   sectionTitle: 'Wat je hier kunt leren',

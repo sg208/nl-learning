@@ -1,0 +1,59 @@
+---
+import type { PracticeQuestion } from '~/data/knm/practice';
+import { practiceCopy } from '~/i18n/practice';
+import type { Locale } from '~/lib/i18n';
+import { getNoteHref, getNoteLabel } from '~/lib/practice';
+
+interface Props {
+  question: PracticeQuestion;
+  locale: Locale;
+  number: number;
+}
+
+const { question, locale, number } = Astro.props;
+const copy = practiceCopy[locale];
+const legendId = `${question.id}-legend`;
+const correctOption = question.options[question.answer];
+---
+
+<article
+  class="pq"
+  id={question.id}
+  data-question-id={question.id}
+  data-topic={question.topic}
+  data-answer={question.answer}
+>
+  <fieldset class="pq__fieldset">
+    <legend id={legendId} class="pq__legend" tabindex="-1">
+      <span class="pq__number" data-question-number>
+        {number}.
+      </span>
+      {question.question[locale]}
+    </legend>
+    <ul class="pq__options">
+      {question.options.map((option, index) => (
+        <li>
+          <label class="pq__option" data-option-index={index}>
+            <input type="radio" name={question.id} value={index} />
+            <span class="pq__option-text">{option[locale]}</span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  </fieldset>
+
+  <details class="pq__details" data-answer-details>
+    <summary class="pq__summary">{copy.showAnswer}</summary>
+    <div class="pq__reveal" data-reveal>
+      <p class="pq__verdict" data-verdict hidden></p>
+      <p class="pq__answer">
+        <strong>{copy.answerLabel}</strong> <span>{correctOption?.[locale]}</span>
+      </p>
+      <p class="pq__explanation">{question.explanation[locale]}</p>
+      <p class="pq__source">
+        <span class="pq__source-label">{copy.fromNote}</span>{' '}
+        <a href={getNoteHref(question, locale)}>{getNoteLabel(question, locale)}</a>
+      </p>
+    </div>
+  </details>
+</article>

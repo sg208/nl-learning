@@ -26,6 +26,10 @@ export const siteConfig = {
       label: { en: 'KNM Practice', nl: 'KNM Oefenen' },
     },
     {
+      href: '/practice',
+      label: { en: 'Practice questions', nl: 'Oefenvragen' },
+    },
+    {
       href: '/about',
       label: { en: 'About', nl: 'Over ons' },
     },

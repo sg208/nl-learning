@@ -1,0 +1,122 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import PracticeQuestion from '~/components/PracticeQuestion.astro';
+import { practiceCopy } from '~/i18n/practice';
+import type { Locale } from '~/lib/i18n';
+import { getPracticeTopics } from '~/lib/practice';
+import '~/styles/practice.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = practiceCopy[locale];
+const topics = getPracticeTopics().map((topic) => ({
+  ...topic,
+  label: locale === 'en' ? topic.labelEn : topic.label,
+}));
+const scriptCopy = {
+  check: copy.check,
+  next: copy.next,
+  seeScore: copy.seeScore,
+  pickFirst: copy.pickFirst,
+  correct: copy.correct,
+  notQuite: copy.notQuite,
+  rightAnswerIs: copy.rightAnswerIs,
+  rightAnswerMark: copy.rightAnswerMark,
+  yourAnswerMark: copy.yourAnswerMark,
+  progress: copy.progress,
+  deckAnnouncement: copy.deckAnnouncement,
+  scoreText: copy.scoreText,
+  allTopics: copy.allTopics,
+};
+---
+
+<BaseLayout locale={locale} title={copy.title} description={copy.description} mainPadding="content">
+  <div class="practice" data-practice data-copy={JSON.stringify(scriptCopy)}>
+    <header class="practice__head">
+      <p class="practice__eyebrow">{copy.eyebrow}</p>
+      <h1 class="practice__title">{copy.title}</h1>
+      <p class="practice__lead">{copy.lead}</p>
+      <aside class="practice__notice" aria-labelledby="practice-ai-notice">
+        <h2 id="practice-ai-notice" class="practice__notice-title">
+          {copy.aiNoticeTitle}
+        </h2>
+        <p>{copy.aiNotice}</p>
+        <p>{copy.officialNote}</p>
+      </aside>
+    </header>
+
+    <div class="practice__runner" data-practice-runner hidden>
+      <label for="practice-topic" class="practice__label">
+        {copy.topicSelectLabel}
+      </label>
+      <select id="practice-topic" class="practice__select" data-practice-topic>
+        <option value="all">{copy.allTopics}</option>
+        {topics.map((topic) => (
+          <option value={topic.id}>{topic.label}</option>
+        ))}
+      </select>
+      <p class="practice__progress" data-practice-progress></p>
+    </div>
+
+    <nav class="practice__toc" aria-label={copy.topicsNavLabel} data-practice-toc>
+      <ul>
+        {topics.map((topic) => (
+          <li>
+            <a href={`#topic-${topic.id}`}>
+              {topic.label}{' '}
+              <span class="practice__count">({copy.questionCount(topic.questions.length)})</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="practice__list">
+      {topics.map((topic) => (
+        <section
+          id={`topic-${topic.id}`}
+          class="practice__topic"
+          aria-labelledby={`topic-${topic.id}-heading`}
+          data-topic-section={topic.id}
+          data-topic-label={topic.label}
+        >
+          <h2 id={`topic-${topic.id}-heading`} class="practice__topic-heading" data-topic-heading>
+            {topic.label}
+          </h2>
+          {topic.questions.map((question, index) => (
+            <PracticeQuestion question={question} locale={locale} number={index + 1} />
+          ))}
+        </section>
+      ))}
+    </div>
+
+    <div class="practice__controls" data-practice-controls hidden>
+      <p class="sr-only" role="status" data-practice-feedback></p>
+      <button type="button" class="btn btn-primary" data-practice-action>
+        {copy.check}
+      </button>
+    </div>
+
+    <section
+      class="practice__score"
+      aria-labelledby="practice-score-heading"
+      data-practice-score
+      hidden
+    >
+      <h2 id="practice-score-heading" class="practice__score-title" tabindex="-1">
+        {copy.scoreTitle}
+      </h2>
+      <p class="practice__score-text" data-practice-score-text></p>
+      <p>{copy.scoreHint}</p>
+      <button type="button" class="btn btn-secondary" data-practice-again>
+        {copy.again}
+      </button>
+    </section>
+  </div>
+  <script>
+    import '~/scripts/practice/index.ts';
+  </script>
+</BaseLayout>
