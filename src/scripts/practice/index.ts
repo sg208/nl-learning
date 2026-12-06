@@ -16,7 +16,10 @@ const startPractice = (dom: PracticeDom): void => {
   const { copy } = dom;
   let session: PracticeSession = createSession([]);
 
-  const announce = (message: string): void => {
+  // The status region is visually hidden, except for the "pick an answer" error: a sighted user needs it too.
+  const announce = (message: string, isVisible = false): void => {
+    dom.feedback.classList.toggle('sr-only', !isVisible);
+    dom.feedback.classList.toggle('practice__error', isVisible);
     dom.feedback.textContent = message;
   };
 
@@ -69,7 +72,7 @@ const startPractice = (dom: PracticeDom): void => {
   const handleCheck = (article: HTMLElement): void => {
     const selected = article.querySelector<HTMLInputElement>('input[type="radio"]:checked');
     if (!selected) {
-      announce(copy.pickFirst);
+      announce(copy.pickFirst, true);
       article.querySelector<HTMLInputElement>('input[type="radio"]')?.focus();
       return;
     }
@@ -88,7 +91,7 @@ const startPractice = (dom: PracticeDom): void => {
       return;
     }
     showQuestion();
-    announce('');
+    announce(dom.progress.textContent ?? '');
     getArticle(getCurrentId(session))?.querySelector<HTMLElement>('legend')?.focus();
   };
 
@@ -114,8 +117,9 @@ const startPractice = (dom: PracticeDom): void => {
     const target = event.target as HTMLElement;
     if (event.key !== 'Enter' || !target.matches('input[type="radio"]')) return;
     event.preventDefault();
+    const wasChecked = session.isChecked;
     handleAction();
-    dom.action.focus();
+    if (!wasChecked && session.isChecked) dom.action.focus();
   };
 
   dom.action.addEventListener('click', handleAction);

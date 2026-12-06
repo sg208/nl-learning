@@ -9,7 +9,9 @@ test.describe('AI-drafted practice questions', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.getByText(/drafted by AI from the study notes/i)).toBeVisible();
     await expect(page.getByText(/a person is still checking them/i)).toBeVisible();
-    await expect(page.getByRole('contentinfo')).toContainText('not an official DUO');
+    await expect(page.getByRole('complementary', { name: /drafted by AI/i })).toContainText(
+      'not an official DUO or government product',
+    );
   });
 
   test('shows one question at a time and announces feedback', async ({ page }) => {
@@ -23,14 +25,17 @@ test.describe('AI-drafted practice questions', () => {
 
     await question.getByRole('radio').first().check();
     await page.getByRole('button', { name: 'Check answer' }).click();
-    await expect(page.getByRole('status')).toHaveText(/^(Correct|Not quite)/);
+    await expect(page.getByRole('status')).toHaveText(
+      /^Not quite\. The right answer is Your GP \(huisarts\)\./,
+    );
 
     const noteLink = question.getByRole('link');
     await expect(question.getByText('From the note')).toBeVisible();
     await expect(noteLink).toHaveAttribute('href', /^\/knm#topics\/[a-z]+\//);
 
     await page.getByRole('button', { name: 'Next question' }).click();
-    await expect(page.getByText(/Question 2 of \d+/)).toBeVisible();
+    await expect(page.locator('[data-practice-progress]')).toHaveText(/Question 2 of \d+/);
+    await expect(page.getByRole('status')).toHaveText(/Question 2 of \d+/);
   });
 
   test('works with the keyboard alone', async ({ page }) => {
@@ -40,7 +45,7 @@ test.describe('AI-drafted practice questions', () => {
     await question.getByRole('radio').first().focus();
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('status')).toHaveText(/^(Correct|Not quite)/);
+    await expect(page.getByRole('status')).toHaveText(/^Correct\./);
     await expect(page.getByRole('button', { name: 'Next question' })).toBeFocused();
   });
 
@@ -56,8 +61,8 @@ test.describe('AI-drafted practice questions', () => {
 
   test('shows a score after the last question of a topic', async ({ page }) => {
     await page.goto('/practice#topic-cultuur');
-    const progress = await page.getByText(/Question 1 of \d+/).textContent();
-    const total = Number(progress?.match(/of (\d+)/)?.[1]);
+    const total = 10;
+    await expect(page.getByText(`Question 1 of ${total}`)).toBeVisible();
     for (let step = 0; step < total; step += 1) {
       await firstQuestion(page).getByRole('radio').first().check();
       await page.getByRole('button', { name: 'Check answer' }).click();
@@ -65,7 +70,8 @@ test.describe('AI-drafted practice questions', () => {
       await page.getByRole('button', { name: nextName }).click();
     }
     await expect(page.getByRole('heading', { name: 'Your score' })).toBeFocused();
-    await expect(page.getByText(new RegExp(`of ${total} right`))).toBeVisible();
+    // Only cultuur-08 and cultuur-10 have the first option as the right answer.
+    await expect(page.getByText('You got 2 of 10 right.')).toBeVisible();
   });
 
   test('NL page uses Dutch copy and Dutch note links', async ({ page }) => {
@@ -101,7 +107,7 @@ test.describe('AI-drafted practice questions', () => {
     test('lists every question with a reveal for the answer and the note', async ({ page }) => {
       await page.goto('/practice');
       const questions = page.locator('[data-question-id]');
-      expect(await questions.count()).toBeGreaterThan(60);
+      await expect(questions).toHaveCount(80);
       const question = questions.first();
       await question.getByText('Show the answer').click();
       await expect(question.getByText('From the note')).toBeVisible();

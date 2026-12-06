@@ -165,9 +165,23 @@
   cursor: pointer;
 }
 
-.pq__option:hover,
 .pq__option:has(input:checked) {
   border-color: var(--border-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pq__option:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.practice__error {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .pq__option input {
