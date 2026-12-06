@@ -36,7 +36,8 @@
   gap: 0.75rem;
   margin-top: 1.75rem;
   padding: 1.25rem;
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
   background: var(--accent-tint);
   color: var(--ink);
   line-height: 1.6;
