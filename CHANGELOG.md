@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.1] — 2026-12-07
+
+### Changed
+
+- **Repo tidy-up**: local tooling notes are no longer tracked in the repo, and `format:check` skips files excluded in `.git/info/exclude`. The site is unchanged.
+
 ## [0.4.0] — 2026-12-07
 
 ### Added
