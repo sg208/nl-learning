@@ -1,7 +1,5 @@
 # design.md
 
-<!-- enggflo -->
-
 - SCOPE: agent summary of architecture. Human long-form → `ARCHITECTURE.md`.
 
 ## Architecture

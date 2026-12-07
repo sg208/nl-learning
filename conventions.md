@@ -1,7 +1,5 @@
 # conventions.md
 
-<!-- enggflo -->
-
 - SCOPE: patterns the repo follows that lint/format configs do not enforce. Style/format → `eslint.config.mjs` · `.prettierrc` (`pnpm run fix`).
 
 ## Naming

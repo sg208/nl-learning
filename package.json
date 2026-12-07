@@ -1,6 +1,6 @@
 {
   "name": "nl-learning",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Accessible PWA for non-Dutch speakers learning KNM and civic integration in the Netherlands.",
   "license": "MIT",
   "author": "Syailendra Ginting",
@@ -17,8 +17,8 @@
     "check": "astro check && tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"**/*.{astro,ts,tsx,js,jsx,mjs,cjs,md,mdx,css,json}\"",
-    "format:check": "prettier --check \"**/*.{astro,ts,tsx,js,jsx,mjs,cjs,md,mdx,css,json}\"",
+    "format": "prettier --write \"**/*.{astro,ts,tsx,js,jsx,mjs,cjs,md,mdx,css,json}\" --ignore-path .gitignore --ignore-path .git/info/exclude",
+    "format:check": "prettier --check \"**/*.{astro,ts,tsx,js,jsx,mjs,cjs,md,mdx,css,json}\" --ignore-path .gitignore --ignore-path .git/info/exclude",
     "fix": "pnpm run lint:fix && pnpm run format",
     "test": "vitest run",
     "preview:e2e": "astro preview --port 4173 --host 127.0.0.1 --ignore-lock",
